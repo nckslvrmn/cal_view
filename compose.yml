@@ -8,7 +8,7 @@ services:
     - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
     - REDIRECT_URL=https://cal-view.slvr.io/auth/callback
     volumes:
-    - /app/cal_view:/data
+    - /mnt/ssd/apps/cal_view:/data
     labels:
     - "traefik.enable=true"
     - "traefik.http.routers.cal_view.rule=Host(`cal-view.slvr.io`)"

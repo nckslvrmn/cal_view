@@ -48,7 +48,7 @@ docker run -d -p 3000:3000 -v cal_view:/data \
 
 Or locally with `go run .` and the same variables.
 
-Publishing a GitHub release builds and pushes the image to GHCR. The deploy jobs in [`.github/workflows`](.github/workflows) target a self-hosted runner with [`compose.yml`](compose.yml), so adjust or drop them in a fork.
+Publishing a GitHub release builds and pushes the image to GHCR.
 
 ### 3. Sign in once
 

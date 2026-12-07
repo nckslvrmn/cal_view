@@ -35,16 +35,3 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/cal_view:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-  deploy:
-    needs: push-cal-view-image
-    runs-on: [self-hosted]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: nckslvrmn/docker-compose-deploy@main
-        with:
-          file: compose.yml
-        env:
-          CAL_VIEW_VERSION: ${{ github.ref_name }}
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
